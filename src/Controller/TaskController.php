@@ -50,11 +50,8 @@ final class TaskController extends AbstractController
     #[Route('/tasks/{id}/edit', name: 'task_edit', requirements: ['id' => '\d+'])]
     public function edit(int $id, Request $request, TaskRepository $taskRepository, EntityManagerInterface $entityManager): Response
     {
-        $task = $taskRepository->find($id);
-
-        if ($task === null) {
-            throw $this->createNotFoundException('Task not found.');
-        }
+        $task = $this->findTaskOr404($id, $taskRepository);
+        $this->denyUnlessAssignee($task);
 
         $form = $this->createForm(TaskType::class, $task);
         $form->handleRequest($request);
@@ -74,11 +71,8 @@ final class TaskController extends AbstractController
     #[Route('/tasks/{id}/delete', name: 'task_delete', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     public function delete(Request $request, int $id, TaskRepository $taskRepository, EntityManagerInterface $entityManager): Response
     {
-        $task = $taskRepository->find($id);
-
-        if ($task === null) {
-            throw $this->createNotFoundException('Task not found.');
-        }
+        $task = $this->findTaskOr404($id, $taskRepository);
+        $this->denyUnlessAssignee($task);
 
         if ($request->isMethod('POST')) {
             if (!$this->isCsrfTokenValid('delete'.$task->getId(), (string) $request->request->get('_token'))) {
@@ -101,14 +95,32 @@ final class TaskController extends AbstractController
     #[Route('/tasks/{id}', name: 'task_details', requirements: ['id' => '\d+'])]
     public function details(int $id, TaskRepository $taskRepository): Response
     {
-        $task = $taskRepository->find($id);
-
-        if ($task === null) {
-            throw $this->createNotFoundException('Task not found.');
-        }
+        $task = $this->findTaskOr404($id, $taskRepository);
+        $this->denyUnlessAssignee($task);
 
         return $this->render('task/details.html.twig', [
             'task' => $task,
         ]);
+    }
+
+    private function denyUnlessAssignee(Task $task): User
+    {
+        $user = $this->getUser();
+        if (!$user instanceof User || $task->getAssignee() !== $user) {
+            throw $this->createAccessDeniedException();
+        }
+
+        return $user;
+    }
+
+
+    private function findTaskOr404(int $id, TaskRepository $taskRepository): Task
+    {
+        $task = $taskRepository->find($id);
+        if ($task === null) {
+            throw $this->createNotFoundException('Task not found.');
+        }
+
+        return $task;
     }
 }
