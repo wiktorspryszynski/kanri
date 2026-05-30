@@ -142,35 +142,6 @@ php bin/phpunit
 - **After PHP or Docker changes:** restart `symfony serve`
 - **Already logged in?** `/login` redirects to `/tasks`. Use `/logout` or clear cookies to sign in as another user
 
-## Roadmap
-
-### Phase 1 — Symfony basics
-
-- [x] Task CRUD, entities, login, validation
-- [x] My tasks — filter list by assignee
-- [x] Ownership checks — detail/edit/delete scoped to assignee
-- [ ] Deeper validation (surface Assert errors; optional `UniqueEntity`)
-- [ ] PHPUnit — one `WebTestCase` (login or invalid task form)
-- [ ] Bootstrap 5 CDN in `base.html.twig`
-
-### Phase 1.5 — Cursor
-
-Tooling and workflow practice alongside Phase 1 — can be done in parallel.
-
-- [ ] Scoped prompts — @-mentions on controller/entity/form; review diffs before accepting
-- [ ] Front-end subagent — dedicated agent/rule for Twig, Bootstrap CDN, templates (`templates/**`)
-- [ ] Optional — second rule file for validation (`globs: src/Entity/**`)
-
-### Phase 2 — Workspaces (future)
-
-Shared teams: Alice sees Bob's tasks if they belong to the same workspace; users in other workspaces stay isolated.
-
-- [ ] Workspace entity — Task belongs to one workspace
-- [ ] Membership — User ↔ Workspace (ManyToMany)
-- [ ] Scoped list — tasks in user's workspace(s), not assignee-only
-- [ ] Access rules — workspace membership instead of assignee-only checks
-- [ ] UI — workspace on create; optional switcher in nav
-
 ## License
 
 Proprietary — personal learning project.

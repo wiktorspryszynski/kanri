@@ -41,7 +41,7 @@ Forms: TaskType + handleRequest → isValid() runs entity Assert constraints →
 #### Phase 1 — Symfony
 - [x] **My tasks** — filter list by logged-in user (`app.user` / assignee)
 - [x] **Ownership checks** — detail/edit/delete scoped to assignee; `findTaskOr404` + `denyUnlessAssignee` in `TaskController`
-- [ ] **Validation (deeper)** — exercise existing Assert constraints; optional `UniqueEntity` or one custom constraint
+- [X] **Validation (deeper)** — exercise existing Assert constraints; optional `UniqueEntity` or one custom constraint
 - [ ] **PHPUnit** — one `WebTestCase` (login or invalid task form)
 
 #### Phase 1.5 — Cursor (recruitment prep)
