@@ -38,14 +38,23 @@ Forms: TaskType + handleRequest → isValid() runs entity Assert constraints →
 - [x] Dev users: `alice@example.com` / `bob@example.com`, password `dev` — run `php bin/console app:hash-dev-passwords` after DB reset
 - [x] Validation (entity-level): `Assert` on `Task.title`, `User.email`, `User.name`
 
-#### Symfony
-- [X] **My tasks** — filter list by logged-in user (`app.user` / assignee)
+#### Phase 1 — Symfony
+- [x] **My tasks** — filter list by logged-in user (`app.user` / assignee)
+- [x] **Ownership checks** — detail/edit/delete scoped to assignee; `findTaskOr404` + `denyUnlessAssignee` in `TaskController`
 - [ ] **Validation (deeper)** — exercise existing Assert constraints; optional `UniqueEntity` or one custom constraint
 - [ ] **PHPUnit** — one `WebTestCase` (login or invalid task form)
 
-#### Cursor (recruitment prep)
+#### Phase 1.5 — Cursor (recruitment prep)
 - [ ] **Scoped prompts** — use @-mentions on controller/entity/form; review diffs before accepting
+- [ ] **Front-end subagent** — dedicated agent/rule for Twig, Bootstrap CDN, templates (`templates/**`)
 - [ ] **Optional** — second rule file for validation (`globs: src/Entity/**`) or one guided Agent task (“my tasks” end-to-end)
+
+#### Phase 2 — Workspaces (future)
+- [ ] **Workspace entity** — name; Task belongs to one workspace
+- [ ] **Membership** — User ↔ Workspace (ManyToMany); seed Alice + Bob in same workspace, Celine in another
+- [ ] **Scoped list** — show tasks in user's workspace(s), not only by assignee (Alice sees Bob's tasks if shared workspace)
+- [ ] **Access rules** — replace assignee-only checks with workspace membership on detail/edit/delete
+- [ ] **UI** — pick workspace on create; optional workspace switcher in nav
 
 #### Polish
 - [ ] **Bootstrap CDN** in `base.html.twig` if time

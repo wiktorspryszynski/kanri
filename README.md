@@ -2,7 +2,7 @@
 
 A small task manager built with **Symfony 7** and **Doctrine ORM**.
 
-Each logged-in user sees only tasks assigned to them. Tasks support a title, done flag, and optional assignee.
+Each logged-in user sees only tasks assigned to them. Detail, edit, and delete are restricted to the assignee. Tasks support a title, done flag, and optional assignee.
 
 ## Stack
 
@@ -83,6 +83,7 @@ Open [http://127.0.0.1:8000/login](http://127.0.0.1:8000/login).
 - **Authentication** — session-based login/logout; `/tasks` requires `ROLE_USER`
 - **Task CRUD** — list, detail, create, edit, delete (with CSRF on delete)
 - **My tasks** — list filtered by logged-in assignee (`TaskRepository::findByAssignee`)
+- **Ownership checks** — detail/edit/delete require assignee match (`findTaskOr404`, `denyUnlessAssignee`)
 - **Validation** — entity-level `Assert` constraints on `Task.title`, `User.email`, `User.name`
 
 ## Request flow
@@ -143,10 +144,32 @@ php bin/phpunit
 
 ## Roadmap
 
-- [x] Task CRUD, entities, login, validation, my tasks filter
+### Phase 1 — Symfony basics
+
+- [x] Task CRUD, entities, login, validation
+- [x] My tasks — filter list by assignee
+- [x] Ownership checks — detail/edit/delete scoped to assignee
 - [ ] Deeper validation (surface Assert errors; optional `UniqueEntity`)
 - [ ] PHPUnit — one `WebTestCase` (login or invalid task form)
 - [ ] Bootstrap 5 CDN in `base.html.twig`
+
+### Phase 1.5 — Cursor
+
+Tooling and workflow practice alongside Phase 1 — can be done in parallel.
+
+- [ ] Scoped prompts — @-mentions on controller/entity/form; review diffs before accepting
+- [ ] Front-end subagent — dedicated agent/rule for Twig, Bootstrap CDN, templates (`templates/**`)
+- [ ] Optional — second rule file for validation (`globs: src/Entity/**`)
+
+### Phase 2 — Workspaces (future)
+
+Shared teams: Alice sees Bob's tasks if they belong to the same workspace; users in other workspaces stay isolated.
+
+- [ ] Workspace entity — Task belongs to one workspace
+- [ ] Membership — User ↔ Workspace (ManyToMany)
+- [ ] Scoped list — tasks in user's workspace(s), not assignee-only
+- [ ] Access rules — workspace membership instead of assignee-only checks
+- [ ] UI — workspace on create; optional switcher in nav
 
 ## License
 
