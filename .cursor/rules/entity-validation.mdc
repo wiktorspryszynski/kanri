@@ -1,0 +1,36 @@
+---
+description: Kinri entity validation — Assert constraints, forms, and Validator flow
+globs: src/Entity/**
+alwaysApply: false
+---
+
+# Entity validation (Kinri)
+
+## Where rules live
+
+- Put business validation on **entities** with `#[Assert\…]` on properties.
+- Forms (`TaskType`, etc.) bind to entities; `$form->isSubmitted() && $form->isValid()` runs the Validator on that entity.
+- Do **not** duplicate the same rules in FormType unless the rule is UI-only (rare here).
+
+## Current constraints
+
+| Entity | Property | Constraints |
+|--------|----------|-------------|
+| Task | `title` | `NotBlank`, `Length(max: 255)` — use custom `message` / `maxMessage` (see existing Task) |
+| User | `email` | `NotBlank`, `Email`, `Length(max: 180)` |
+| User | `name` | `NotBlank`, `Length(min: 2, max: 100)` |
+
+`User.password` has no Assert (hashed via Security; no user registration form).
+
+## Adding or changing validation
+
+1. Add `#[Assert\…]` on the entity property; match DB column length in `Length`.
+2. Prefer explicit messages on user-facing fields (like Task title).
+3. Errors show in Twig via `form_errors(form)` / `form_row` — no manual checks in controllers.
+4. `UniqueEntity` on `User.email` is optional until we add a signup form (DB already has unique index).
+
+## Learning notes (brief when editing)
+
+- Validator runs **after** form mapping, **before** persist/flush.
+- Compare to vanilla PHP: constraints replace hand-rolled `if (empty($title))` in controllers.
+- Keep diffs minimal — entity + template error display only unless a test is requested.

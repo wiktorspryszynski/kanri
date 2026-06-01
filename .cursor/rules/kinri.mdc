@@ -45,10 +45,10 @@ Forms: TaskType + handleRequest → isValid() runs entity Assert constraints →
 - [x] **PHPUnit** — one `WebTestCase` (login or invalid task form)
 
 #### Phase 1.5 — Cursor (recruitment prep)
-- [ ] **Scoped prompts** — use @-mentions on controller/entity/form; review diffs before accepting
+- [X] **Scoped prompts** — use @-mentions on controller/entity/form; review diffs before accepting
 - [x] **Custom subagents** — `.cursor/agents/`: `front-developer`, `designer`, `code-reviewer`
 - [x] **Front-end prompt** — `.cursor/prompts/kinri-frontend.md` (design → build → review)
-- [ ] **Optional** — second rule file for validation (`globs: src/Entity/**`) or one guided Agent task (“my tasks” end-to-end)
+- [x] **Optional** — second rule file for validation (`globs: src/Entity/**`) or one guided Agent task (“my tasks” end-to-end)
 
 #### Phase 2 — Workspaces (future)
 - [ ] **Workspace entity** — name; Task belongs to one workspace
