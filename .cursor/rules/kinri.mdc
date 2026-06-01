@@ -58,7 +58,7 @@ Forms: TaskType + handleRequest → isValid() runs entity Assert constraints →
 - [ ] **UI** — pick workspace on create; optional workspace switcher in nav
 
 #### Polish
-- [ ] **Bootstrap CDN** in `base.html.twig` if time
+- [x] **Bootstrap CDN** in `base.html.twig` if time
 
 ## Local dev gotchas
 

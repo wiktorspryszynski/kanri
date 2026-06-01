@@ -2,23 +2,28 @@
 
 {% set is_edit = task.id is not null %}
 
-{% block title %}{{ is_edit ? 'Edit task' : 'New task' }}{% endblock %}
+{% block title %}{{ is_edit ? 'Edit task' : 'New task' }} — Kinri{% endblock %}
 
 {% block body %}
-    <h1>{{ is_edit ? 'Edit task #' ~ task.id : 'New task' }}</h1>
+    <h1 class="h2 mb-4">{{ is_edit ? 'Edit task' : 'New task' }}</h1>
 
-    {{ form_start(form) }}
-        {{ form_row(form.title) }}
-        {{ form_row(form.done) }}
-        {{ form_row(form.assignee) }}
-        <button type="submit">{{ is_edit ? 'Save' : 'Create' }}</button>
-    {{ form_end(form) }}
+    {% form_theme form 'bootstrap_5_layout.html.twig' %}
 
-    <p>
-        {% if is_edit %}
-            <a href="{{ path('task_details', {id: task.id}) }}">Cancel</a>
-        {% else %}
-            <a href="{{ path('task_index') }}">Back to tasks</a>
-        {% endif %}
-    </p>
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            {{ form_start(form) }}
+                {{ form_row(form.title) }}
+                {{ form_row(form.done) }}
+                {{ form_row(form.assignee) }}
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button type="submit" class="btn btn-primary">{{ is_edit ? 'Save changes' : 'Create task' }}</button>
+                    {% if is_edit %}
+                        <a href="{{ path('task_details', {id: task.id}) }}" class="btn btn-outline-secondary">Cancel</a>
+                    {% else %}
+                        <a href="{{ path('task_index') }}" class="btn btn-outline-secondary">Cancel</a>
+                    {% endif %}
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
 {% endblock %}

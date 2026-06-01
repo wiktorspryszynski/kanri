@@ -1,26 +1,36 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}My Tasks{% endblock %}
+{% block title %}My Tasks — Kinri{% endblock %}
 
 {% block body %}
-    <h1>My Tasks</h1>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <h1 class="h2 mb-0">My Tasks</h1>
+        <a href="{{ path('task_new') }}" class="btn btn-primary">New task</a>
+    </div>
 
-    <p><a href="{{ path('task_new') }}">New task</a></p>
-
-    <ul>
-        {% for task in tasks %}
-            <li>
-                <a href="{{ path('task_details', {'id': task.id}) }}">
-                    [ {{ task.id }} ]
+    {% if tasks is empty %}
+        <div class="text-center py-5">
+            <p class="text-muted mb-3">You have no tasks yet. Create one to get started.</p>
+            <a href="{{ path('task_new') }}" class="btn btn-outline-primary">Create your first task</a>
+        </div>
+    {% else %}
+        <div class="list-group shadow-sm rounded border">
+            {% for task in tasks %}
+                <a href="{{ path('task_details', {'id': task.id}) }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center gap-2 text-decoration-none">
+                    <span class="text-body">
+                        {% if task.done %}
+                            <s>{{ task.title }}</s>
+                        {% else %}
+                            {{ task.title }}
+                        {% endif %}
+                    </span>
                     {% if task.done %}
-                        <s>{{ task.title }}</s>
+                        <span class="badge text-bg-success">Done</span>
                     {% else %}
-                        {{ task.title }}
+                        <span class="badge text-bg-secondary">Open</span>
                     {% endif %}
                 </a>
-            </li>
-        {% else %}
-            <li>No tasks yet.</li>
-        {% endfor %}
-    </ul>
+            {% endfor %}
+        </div>
+    {% endif %}
 {% endblock %}

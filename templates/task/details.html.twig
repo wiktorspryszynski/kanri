@@ -1,25 +1,50 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Task Details{% endblock %}
+{% block title %}{{ task.title }} — Kinri{% endblock %}
 
 {% block body %}
-    <h1>Task Details</h1>
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="{{ path('task_index') }}">My Tasks</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ task.title }}</li>
+        </ol>
+    </nav>
 
-    <p><strong>Title:</strong> {{ task.title }}</p>
-    <p><strong>Status:</strong> {{ task.done ? 'Done' : 'Not done' }}</p>
-    <p><strong>Assignee:</strong>
-        {% if task.assignee %}
-            {{ task.assignee.name }} ({{ task.assignee.email }})
-        {% else %}
-            Unassigned
-        {% endif %}
-    </p>
-    <p>
-        <a href="{{ path('task_edit', {id: task.id}) }}">Edit</a>
-        ·
-        <a href="{{ path('task_delete', {id: task.id}) }}">Delete</a>
-        ·
-        <a href="{{ path('task_index') }}">Back to tasks</a>
-    </p>
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <h1 class="h3 card-title mb-3">
+                {% if task.done %}
+                    <s>{{ task.title }}</s>
+                {% else %}
+                    {{ task.title }}
+                {% endif %}
+            </h1>
 
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Status</dt>
+                <dd class="col-sm-9">
+                    {% if task.done %}
+                        <span class="badge text-bg-success">Done</span>
+                    {% else %}
+                        <span class="badge text-bg-secondary">Open</span>
+                    {% endif %}
+                </dd>
+
+                <dt class="col-sm-3">Assignee</dt>
+                <dd class="col-sm-9">
+                    {% if task.assignee %}
+                        {{ task.assignee.name }} ({{ task.assignee.email }})
+                    {% else %}
+                        <span class="text-muted">Unassigned</span>
+                    {% endif %}
+                </dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{{ path('task_edit', {id: task.id}) }}" class="btn btn-primary">Edit</a>
+        <a href="{{ path('task_delete', {id: task.id}) }}" class="btn btn-outline-danger">Delete</a>
+        <a href="{{ path('task_index') }}" class="btn btn-link text-secondary">Back to tasks</a>
+    </div>
 {% endblock %}

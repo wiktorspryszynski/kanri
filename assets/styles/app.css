@@ -1,3 +1,9 @@
+/* Kinri: Bootstrap handles layout; keep custom CSS minimal. */
 body {
-    background-color: skyblue;
+    min-height: 100vh;
+}
+
+.list-group-item-action:focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: -2px;
 }

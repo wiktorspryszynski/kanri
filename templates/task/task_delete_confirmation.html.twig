@@ -1,15 +1,21 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Delete task{% endblock %}
+{% block title %}Delete task — Kinri{% endblock %}
 
 {% block body %}
-    <h1>Delete task?</h1>
-    <p>Are you sure you want to delete <strong>{{ task.title }}</strong>?</p>
+    <div class="card border-danger shadow-sm">
+        <div class="card-body">
+            <h1 class="h3 text-danger mb-3">Delete this task?</h1>
+            <p class="mb-4">
+                This cannot be undone. You are about to delete
+                <strong>{{ task.title }}</strong>.
+            </p>
 
-    <form method="post" action="{{ path('task_delete', {id: task.id}) }}">
-        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ task.id) }}">
-        <button type="submit">Yes, delete this task</button>
-    </form>
-
-    <p><a href="{{ path('task_details', {id: task.id}) }}">Cancel</a></p>
+            <form method="post" action="{{ path('task_delete', {id: task.id}) }}" class="d-flex flex-wrap gap-2">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ task.id) }}">
+                <button type="submit" class="btn btn-danger">Yes, delete task</button>
+                <a href="{{ path('task_details', {id: task.id}) }}" class="btn btn-outline-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
 {% endblock %}
